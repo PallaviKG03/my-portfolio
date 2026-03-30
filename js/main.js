@@ -1,0 +1,20 @@
+// Highlight active nav link as user scrolls
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+const navObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        navLinks.forEach((link) => link.classList.remove('active'));
+        const active = document.querySelector(
+          `.nav-links a[href="#${entry.target.id}"]`
+        );
+        if (active) active.classList.add('active');
+      }
+    });
+  },
+  { threshold: 0.6 }
+);
+
+sections.forEach((s) => navObserver.observe(s));
